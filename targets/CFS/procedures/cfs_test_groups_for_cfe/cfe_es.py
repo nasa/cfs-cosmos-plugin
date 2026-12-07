@@ -436,13 +436,13 @@ class cfs_test_group_cfe_es(Group):
 
         # Get and save SB HK mempool handle.  Needed for command.
         wait_check_packet("<%= target_name %>", "CFE_SB_HK", 1, 20)
-        sb_mempool_handle = tlm("<%= target_name %> CFE_SB_HK MEM_POOL_HANDLE")
+        sb_mempool_handle = tlm("<%= target_name %> CFE_SB_HK MEM_POOL_HANDLE_BASE_TYPE")
 
         wait_check_packet("<%= target_name %>", "CFE_ES_HK", 1, 20)
         cmd_count = tlm(f"<%= target_name %> CFE_ES_HK COMMAND_COUNTER")
 
         # Send command under test
-        cmd(f"<%= target_name %> CFE_ES_CMD_SEND_MEM_POOL_STATS with POOL_HANDLE {sb_mempool_handle}")
+        cmd(f"<%= target_name %> CFE_ES_CMD_SEND_MEM_POOL_STATS with POOL_HANDLE_BASE_TYPE {sb_mempool_handle}")
 
         # Verify command count incremented
         wait_check(f"<%= target_name %> CFE_ES_HK COMMAND_COUNTER == {cmd_count + 1}", 20)
