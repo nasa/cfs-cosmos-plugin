@@ -1,23 +1,24 @@
 SCREEN AUTO AUTO 1.0
 <% require 'cfs_target_num_color' %>
+<% max_tasks = $cfs_os_max_tasks %>
 
-VERTICAL
-TITLE "<%= target_name %> TA Task Affinity File Dump" Courier 20 Normal true
-SETTING TEXTCOLOR <%= cfs_target_num_color(target_name) %>
+VERTICAL 
+TITLE "<%= target_name %> CFE_TA Task Affinity File Dump" Courier 20 Normal true 
+SETTING TEXTCOLOR <%= cfs_target_num_color(target_name) %> 
 
-# --- File Info ---
-LABEL "=== File Header ==="
-LABELVALUEDESC <%= target_name %> TA_AFFINITY_FILE DESCRIPTION "File Desc:"
-LABELVALUEDESC <%= target_name %> TA_AFFINITY_FILE FILE_CREATE_TIME "Created:"
-LABEL " "
+# --- File Info --- 
+LABEL "=== File Header ===" 
+LABELVALUEDESC <%= target_name %> CFE_TA_AFFINITY_FILE DESCRIPTION "File Desc:"
+LABELVALUEDESC <%= target_name %> CFE_TA_AFFINITY_FILE FILE_CREATE_TIME "Created:"
+LABEL " " 
 
-# --- Global Config ---
-LABEL "=== Global Configuration ==="
-HORIZONTAL
-  LABELVALUEDESC <%= target_name %> TA_AFFINITY_FILE CORES_CONFIGURED "Cores Configured:"
-  LABELVALUEDESC <%= target_name %> TA_AFFINITY_FILE TA_CORES_MAX "Max Affinity Bits:"
-END
-LABEL " "
+# --- Global Config --- 
+LABEL "=== Global Configuration ===" 
+HORIZONTAL 
+  LABELVALUEDESC <%= target_name %> CFE_TA_AFFINITY_FILE CORES_CONFIGURED "Cores Configured:"
+  LABELVALUEDESC <%= target_name %> CFE_TA_AFFINITY_FILE TA_CORES_MAX "Max Affinity Bits:"
+END 
+LABEL " " 
 
 # --- Task Array ---
 LABEL "=== Task Affinity Log ==="
@@ -25,7 +26,11 @@ LABEL "=== Task Affinity Log ==="
 # Compact table header alignment
 HORIZONTAL
   LABEL "ID / Name"
-  LABEL "       "  # Empty space matching the first box width
+  LABEL "   "  # Empty space matching the first box width
+  LABEL "Set Priority"
+  LABEL "   "  # Space matching the Set Priority box
+  LABEL "Priority"
+  LABEL "      "  # Space matching the Priority box
   LABEL "Mask"
   LABEL "                           "  # Space matching the Mask
   LABEL "                           "  # Space matching the Mask box
@@ -40,20 +45,23 @@ HORIZONTAL
 END
 
 VERTICAL
-  <% 64.times do |i| %>
+  <% max_tasks.times do |i| %>
     HORIZONTAL
       # Appending '30' forces COSMOS 7 to render a much wider value box container
-      VALUE <%= target_name %> TA_AFFINITY_FILE TASK_NAME_<%= i %> 20
+      VALUE <%= target_name %> CFE_TA_AFFINITY_FILE TASK_NAME_<%= i %> 20
       LABEL " "
-      VALUE <%= target_name %> TA_AFFINITY_FILE TA_MASK_<%= i %> FORMATTED 30
+      VALUE <%= target_name %> CFE_TA_AFFINITY_FILE TA_SET_PRIORITY_<%= i %> FORMATTED 10
+      LABEL " "      
+      VALUE <%= target_name %> CFE_TA_AFFINITY_FILE TA_PRIORITY_<%= i %> FORMATTED 10
+      LABEL " "      
+      VALUE <%= target_name %> CFE_TA_AFFINITY_FILE TA_MASK_<%= i %> FORMATTED 30
       LABEL " "
-      VALUE <%= target_name %> TA_AFFINITY_FILE TA_FROM_OS_<%= i %> FORMATTED 30
+      VALUE <%= target_name %> CFE_TA_AFFINITY_FILE TA_FROM_OS_<%= i %> FORMATTED 30
       LABEL " "
-      VALUE <%= target_name %> TA_AFFINITY_FILE TA_TYPE_<%= i %> FORMATTED 10
+      VALUE <%= target_name %> CFE_TA_AFFINITY_FILE TA_TYPE_<%= i %> FORMATTED 10
       LABEL " "
-      VALUE <%= target_name %> TA_AFFINITY_FILE TA_STATUS_<%= i %> FORMATTED 10
-    END
-  <% end %>
-END
-
+      VALUE <%= target_name %> CFE_TA_AFFINITY_FILE TA_STATUS_<%= i %> FORMATTED 10
+    END 
+  <% end %> 
+END 
 
