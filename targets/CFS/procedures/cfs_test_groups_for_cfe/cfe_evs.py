@@ -42,6 +42,8 @@ class cfs_test_group_cfe_evs(Group):
 
         Group.print(f"Testing CFE_EVS Disable/Enable Event Type on <%= target_name %>")
 
+        DEBUG = 1
+
         # Verify that we have a recent packet (by waiting for a new one to arrive)
         wait_check_packet(f"<%= target_name %>", f"CFE_EVS_HK", 1, 100)
 
@@ -49,12 +51,12 @@ class cfs_test_group_cfe_evs(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER")
 
         # Check accepted Enable Event Type command
-        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK DEBUG")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK {DEBUG}")
         wait_check(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
 
         # Check accepted Disable Event Type command
         cmd_count = tlm(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER")
-        cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_EVENT_TYPE with BIT_MASK DEBUG")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_EVENT_TYPE with BIT_MASK {DEBUG}")
         wait_check(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
 
     def test_02_set_event_format_mode(self):
@@ -90,6 +92,8 @@ class cfs_test_group_cfe_evs(Group):
 
         Group.print(f"Testing CFE_EVS Enable/Disable App Event Type on <%= target_name %>")
 
+        DEBUG = 1
+
         # Verify that we have a recent packet (by waiting for a new one to arrive)
         wait_check_packet(f"<%= target_name %>", f"CFE_EVS_HK", 1, 100)
 
@@ -97,12 +101,12 @@ class cfs_test_group_cfe_evs(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER")
 
         # Check accepted Enable App Event Type command
-        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_APP_EVENT_TYPE with APP_NAME SAMPLE_APP, BIT_MASK DEBUG")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_APP_EVENT_TYPE with APP_NAME SAMPLE_APP, BIT_MASK {DEBUG}")
         wait_check(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
 
         # Check accepted Disable App Event Type command
         cmd_count = tlm(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER")
-        cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_APP_EVENT_TYPE with APP_NAME SAMPLE_APP, BIT_MASK DEBUG")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_APP_EVENT_TYPE with APP_NAME SAMPLE_APP, BIT_MASK {DEBUG}")
         wait_check(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
 
     def test_04_app_events(self):

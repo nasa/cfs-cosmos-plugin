@@ -20,14 +20,16 @@ class cfs_test_group_cfe_evs_checkout(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_EVS_HK COMMAND_COUNTER")
         cmd_err_count = tlm(f"<%= target_name %> CFE_EVS_HK COMMAND_ERROR_COUNTER")
 
+        DEBUG = 1
+
         set_line_delay(0.15)  # 0.15 is about as fast as it can go.  0.1 causes a missed cmd.
 
         cmd(f"<%= target_name %> CFE_EVS_CMD_NOOP")
-        cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_EVENT_TYPE with BIT_MASK DEBUG")
-        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK DEBUG")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_EVENT_TYPE with BIT_MASK {DEBUG}")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK {DEBUG}")
         cmd(f"<%= target_name %> CFE_EVS_CMD_SET_EVENT_FORMAT_MODE with MSG_FORMAT SHORT")
-        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_APP_EVENT_TYPE with APP_NAME SAMPLE_APP, BIT_MASK DEBUG")
-        cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_APP_EVENT_TYPE with APP_NAME SAMPLE_APP, BIT_MASK DEBUG")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_APP_EVENT_TYPE with APP_NAME SAMPLE_APP, BIT_MASK {DEBUG}")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_APP_EVENT_TYPE with APP_NAME SAMPLE_APP, BIT_MASK {DEBUG}")
         cmd(f"<%= target_name %> CFE_EVS_CMD_DISABLE_APP_EVENTS with APP_NAME SAMPLE_APP")
         cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_APP_EVENTS with APP_NAME SAMPLE_APP")
         cmd(f"<%= target_name %> CFE_EVS_CMD_RESET_APP_COUNTER with APP_NAME SAMPLE_APP")

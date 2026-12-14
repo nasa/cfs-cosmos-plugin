@@ -464,6 +464,10 @@ class cfs_test_group_cfs_fm(Group):
         - Runs when Group Setup button is pressed
         - Runs before all scripts when Group Start is pressed
         """
+
+        DEBUG = 1
+        INFO  = 2
+
         # Create test directory to work in
         cmd(f"<%= target_name %> FM_CMD_CREATE_DIRECTORY with PATH '{self.test_dir}'")
 
@@ -475,8 +479,8 @@ class cfs_test_group_cfs_fm(Group):
         wait(1)
 
         # Ensure that DEBUG and INFO events are enabled
-        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK DEBUG")
-        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK INFO")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK {DEBUG}")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK {INFO}")
         wait(1)
         pass
 

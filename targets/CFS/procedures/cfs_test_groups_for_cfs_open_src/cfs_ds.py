@@ -331,6 +331,10 @@ class cfs_test_group_cfs_ds(Group):
         - Runs when Group Setup button is pressed
         - Runs before all scripts when Group Start is pressed
         """
+
+        DEBUG = 1
+        INFO  = 2
+
         # Wait for a new housekeeping packet, to ensure we're using its latest status info
         wait_check_packet(f"<%= target_name %>", "DS_HK", 1, 100)
 
@@ -339,8 +343,8 @@ class cfs_test_group_cfs_ds(Group):
         wait(1)
 
         # Ensure that DEBUG and INFO events are enabled
-        cmd("<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK DEBUG")
-        cmd("<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK INFO")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK {DEBUG}")
+        cmd(f"<%= target_name %> CFE_EVS_CMD_ENABLE_EVENT_TYPE with BIT_MASK {INFO}")
         wait(1)
         pass
 
