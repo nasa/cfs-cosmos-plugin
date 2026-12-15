@@ -40,10 +40,6 @@
 <%= cfs_cmd_hdr(target_name, 'FM_CMD_GET_FILE_INFO', 10, "Telecommand Message") %>
    APPEND_PARAMETER PATH 512 STRING "" "Path to file"
    APPEND_PARAMETER CRC_METHOD 32 UINT 0 3 0 "CRC method"
-      STATE CRC_NONE 0
-      STATE CRC_8    1
-      STATE CRC_16   2
-      STATE CRC_32   3
 
 <%= cfs_cmd_hdr(target_name, 'FM_CMD_GET_OPEN_FILES', 11, "Telecommand Message") %>
 
