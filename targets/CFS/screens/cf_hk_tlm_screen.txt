@@ -6,7 +6,7 @@ VERTICAL
     SETTING TEXTCOLOR <%= cfs_target_num_color(target_name) %>
 
     LABELVALUEDESC <%= target_name %> CF_HK COMMAND_COUNTER "Command Counter:"
-    LABELVALUEDESC <%= target_name %> CF_HK COMMAND_ERROR_COUNTER "Error Counter:"
+    LABELVALUEDESC <%= target_name %> CF_HK COMMAND_ERR_COUNTER "Error Counter:"
 
     TABBOOK
         <% 2.times do |chan_idx| %>
