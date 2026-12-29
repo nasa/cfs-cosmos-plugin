@@ -59,12 +59,12 @@ class cfs_test_group_cfs_cf(Group):
         Group.print("Testing CF freeze on <%= target_name %>")
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
         cmd(
             f"<%= target_name %> CF_CMD_FREEZE with CHANNEL_NUM {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
         # HK publishes the enumerated state string, so compare to the string value instead of the numeric code
         wait_check(f"<%= target_name %> CF_HK CHANNEL_HK_{channel}_FROZEN == 'FROZEN'", 100)
         cmd_count += 1
@@ -72,68 +72,68 @@ class cfs_test_group_cfs_cf(Group):
         #------------- Command 2: Thaw Channel -------------------------------------
         Group.print("Testing CF thaw on <%= target_name %>")
         self._require_hk("CF")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
         cmd(
             f"<%= target_name %> CF_CMD_THAW with CHANNEL_NUM {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
         wait_check(f"<%= target_name %> CF_HK CHANNEL_HK_{channel}_FROZEN == 'THAWED'", 100)
         cmd_count += 1
 
         #------------- Command 3: Disable Dequeue ----------------------------------
         Group.print("Testing CF disable_dequeue on <%= target_name %>")
         self._require_hk("CF")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
         cmd(
             f"<%= target_name %> CF_CMD_DISABLE_DEQUEUE with CHANNEL_NUM {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
         cmd_count += 1
 
         #------------- Command 4: Enable Dequeue -----------------------------------
         Group.print("Testing CF enable_dequeue on <%= target_name %>")
         self._require_hk("CF")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
         cmd(
             f"<%= target_name %> CF_CMD_ENABLE_DEQUEUE with CHANNEL_NUM {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
         cmd_count += 1
 
         #------------- Command 5: Enable Directory Polling -------------------------
         Group.print("Testing CF enable_dir_polling on <%= target_name %>")
         self._require_hk("CF")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
         cmd(
             f"<%= target_name %> CF_CMD_ENABLE_DIR_POLLING with CHANNEL_NUM {channel}, POLL_DIR ALL"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
         cmd_count += 1
 
         #------------- Command 6: Disable Directory Polling ------------------------
         Group.print("Testing CF disable_dir_polling on <%= target_name %>")
         self._require_hk("CF")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
         cmd(
             f"<%= target_name %> CF_CMD_DISABLE_DIR_POLLING with CHANNEL_NUM {channel}, POLL_DIR ALL"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
         cmd_count += 1
 
         #------------- Command 7: Purge Queue --------------------------------------
         Group.print("Testing CF purge_queue on <%= target_name %>")
         self._require_hk("CF")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
         cmd(
             f"<%= target_name %> CF_CMD_PURGE_QUEUE with CHANNEL_NUM {channel}, QUEUE_TYPE HISTORY"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
 
     def test_transaction_controls(self):
         """
@@ -147,7 +147,7 @@ class cfs_test_group_cfs_cf(Group):
 
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         #------------- Command 1: Suspend -----------------------------------------
         Group.print("Testing CF suspend transaction handling on <%= target_name %>")
@@ -155,7 +155,7 @@ class cfs_test_group_cfs_cf(Group):
             f"<%= target_name %> CF_CMD_SUSPEND with TRANSACTION_SEQ_NUM 1, EID 23, CHAN {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count + 1}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count + 1}", 100)
         err_count += 1
 
         #------------- Command 2: Resume ------------------------------------------
@@ -164,7 +164,7 @@ class cfs_test_group_cfs_cf(Group):
             f"<%= target_name %> CF_CMD_RESUME with TRANSACTION_SEQ_NUM 1, EID 23, CHAN {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count + 1}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count + 1}", 100)
         err_count += 1
 
         #------------- Command 3: Cancel ------------------------------------------
@@ -173,7 +173,7 @@ class cfs_test_group_cfs_cf(Group):
             f"<%= target_name %> CF_CMD_CANCEL with TRANSACTION_SEQ_NUM 1, EID 23, CHAN {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count + 1}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count + 1}", 100)
         err_count += 1
 
         #------------- Command 4: Abandon -----------------------------------------
@@ -182,7 +182,7 @@ class cfs_test_group_cfs_cf(Group):
             f"<%= target_name %> CF_CMD_ABANDON with TRANSACTION_SEQ_NUM 1, EID 23, CHAN {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count + 1}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count + 1}", 100)
 
     def test_file_and_config_commands(self):
         """
@@ -198,7 +198,7 @@ class cfs_test_group_cfs_cf(Group):
         Group.print("Testing CF file/configuration commands on <%= target_name %>")
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         #------------- Command 1: TX File (expected error) -------------------------
         Group.print("Testing CF tx_file error handling on <%= target_name %>")
@@ -212,12 +212,12 @@ class cfs_test_group_cfs_cf(Group):
             # Some CF builds accept the command and fail later in the transaction; handle either counter path.
             wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count}", 10)
             err_expected = err_count + 1
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_expected}", 10)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_expected}", 10)
 
         #------------- Command 2: Playback Dir (expected error) --------------------
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         Group.print("Testing CF playback_dir error handling on <%= target_name %>")
         cmd(
@@ -230,41 +230,41 @@ class cfs_test_group_cfs_cf(Group):
             # Some CF builds accept the command and fail later in the transaction; handle either counter path.
             wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count}", 10)
             err_expected = err_count + 1
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_expected}", 10)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_expected}", 10)
 
         #------------- Command 3: Write Queue (expected error) ---------------------
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         Group.print("Testing CF write_queue error handling on <%= target_name %>")
         cmd(
             f"<%= target_name %> CF_CMD_WRITE_QUEUE with TYPE UP, CHAN {channel}, QUEUE PENDING, FILENAME '/cf/tmp/cf_queue_error.txt'"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count + 1}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count + 1}", 100)
 
         #------------- Command 4: Set Param ---------------------------------------
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         Group.print("Testing CF set_param on <%= target_name %>")
         cmd(
             f"<%= target_name %> CF_CMD_SET_PARAM with VALUE 4, KEY ACK_LIMIT, CHAN_NUM {channel}"
         )
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
 
         #------------- Command 5: Get Param ---------------------------------------
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         Group.print("Testing CF get_param on <%= target_name %>")
         cmd(f"<%= target_name %> CF_CMD_GET_PARAM with KEY ACK_LIMIT, CHAN_NUM {channel}")
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
 
     def test_engine_control(self):
         """
@@ -275,33 +275,33 @@ class cfs_test_group_cfs_cf(Group):
         Group.print("Testing CF engine enable/disable on <%= target_name %>")
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         #------------- Command 1: Enable Engine (idempotent) -----------------------
         Group.print("Testing CF enable_engine on <%= target_name %>")
         cmd("<%= target_name %> CF_CMD_ENABLE_ENGINE")
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
 
         #------------- Command 2: Disable Engine ----------------------------------
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         Group.print("Testing CF disable_engine on <%= target_name %>")
         cmd("<%= target_name %> CF_CMD_DISABLE_ENGINE")
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
 
         #------------- Command 3: Enable Engine (restore) -------------------------
         self._require_hk("CF")
         cmd_count = tlm("<%= target_name %> CF_HK COMMAND_COUNTER")
-        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERROR_COUNTER")
+        err_count = tlm("<%= target_name %> CF_HK COMMAND_ERR_COUNTER")
 
         Group.print("Restoring CF engine enable state on <%= target_name %>")
         cmd("<%= target_name %> CF_CMD_ENABLE_ENGINE")
         wait_check(f"<%= target_name %> CF_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
-        wait_check(f"<%= target_name %> CF_HK COMMAND_ERROR_COUNTER == {err_count}", 100)
+        wait_check(f"<%= target_name %> CF_HK COMMAND_ERR_COUNTER == {err_count}", 100)
 
     def setup(self):
         """

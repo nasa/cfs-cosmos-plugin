@@ -86,7 +86,7 @@ VERTICAL
                     LABEL "CF"
                     VALUE <%= cfs_target_name_from_cpu_num(cpu_index) %> CF_HK CCSDS_SEQUENCE
                     VALUE <%= cfs_target_name_from_cpu_num(cpu_index) %> CF_HK COMMAND_COUNTER
-                    VALUE <%= cfs_target_name_from_cpu_num(cpu_index) %> CF_HK COMMAND_ERROR_COUNTER
+                    VALUE <%= cfs_target_name_from_cpu_num(cpu_index) %> CF_HK COMMAND_ERR_COUNTER
                     BUTTON 'Send Hk' 'api.cmd("<%= cfs_target_name_from_cpu_num(cpu_index) %> CF_SEND_HK_CMD")'
                     BUTTON 'No-Op' 'api.cmd("<%= cfs_target_name_from_cpu_num(cpu_index) %> CF_CMD_NOOP")'
                     BUTTON 'Reset' 'api.cmd("<%= cfs_target_name_from_cpu_num(cpu_index) %> CF_CMD_RESET")'

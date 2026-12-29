@@ -1,6 +1,6 @@
 <%= cfs_tlm_hdr(target_name, 'CF_HK', "CF Hk Tlm Packet") %>
     APPEND_ITEM COMMAND_COUNTER 16 UINT "Command success counter"
-    APPEND_ITEM COMMAND_ERROR_COUNTER 16 UINT "Command error counter"
+    APPEND_ITEM COMMAND_ERR_COUNTER 16 UINT "Command error counter"
     APPEND_ITEM PADDING 32 UINT
 <% (1..2).each do |chan_idx| %>
     APPEND_ITEM CHANNEL_HK_<%= chan_idx %>_SENT_FILE_DATA_BYTES 64 UINT "Sent file data bytes"
