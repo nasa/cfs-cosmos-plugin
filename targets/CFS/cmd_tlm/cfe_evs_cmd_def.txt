@@ -6,18 +6,10 @@
 
 <%= cfs_cmd_hdr(target_name, 'CFE_EVS_CMD_ENABLE_EVENT_TYPE',  2, "Telecommand Message") %>
    APPEND_PARAMETER BIT_MASK 8 UINT 0 255 0 "BitMask to use in the command"
-      STATE DEBUG 1
-      STATE INFO  2
-      STATE ERROR 4
-      STATE CRIT  8
    APPEND_PARAMETER PADDING 8 UINT 0 0 0 "Pad to even byte"
 
 <%= cfs_cmd_hdr(target_name, 'CFE_EVS_CMD_DISABLE_EVENT_TYPE',  3, "Telecommand Message") %>
    APPEND_PARAMETER BIT_MASK 8 UINT 0 255 0 "BitMask to use in the command"
-      STATE DEBUG 1
-      STATE INFO  2
-      STATE ERROR 4
-      STATE CRIT  8
    APPEND_PARAMETER PADDING 8 UINT 0 0 0 "Pad to even byte"
 
 <%= cfs_cmd_hdr(target_name, 'CFE_EVS_CMD_SET_EVENT_FORMAT_MODE',  4, "Telecommand Message") %>
@@ -29,19 +21,11 @@
 <%= cfs_cmd_hdr(target_name, 'CFE_EVS_CMD_ENABLE_APP_EVENT_TYPE',  5, "Telecommand Message") %>
    APPEND_PARAMETER APP_NAME 160 STRING "" "Application name to use in the command"
    APPEND_PARAMETER BIT_MASK 8 UINT 0 255 0 "BitMask to use in the command"
-      STATE DEBUG 1
-      STATE INFO  2
-      STATE ERROR 4
-      STATE CRIT  8
    APPEND_PARAMETER PADDING 8 UINT 0 0 0 "Pad to even byte"
 
 <%= cfs_cmd_hdr(target_name, 'CFE_EVS_CMD_DISABLE_APP_EVENT_TYPE',  6, "Telecommand Message") %>
    APPEND_PARAMETER APP_NAME 160 STRING "" "Application name to use in the command"
    APPEND_PARAMETER BIT_MASK 8 UINT 0 255 0 "BitMask to use in the command"
-      STATE DEBUG 1
-      STATE INFO  2
-      STATE ERROR 4
-      STATE CRIT  8
    APPEND_PARAMETER PADDING 8 UINT 0 0 0 "Pad to even byte"
 
 <%= cfs_cmd_hdr(target_name, 'CFE_EVS_CMD_ENABLE_APP_EVENTS',  7, "Telecommand Message") %>
