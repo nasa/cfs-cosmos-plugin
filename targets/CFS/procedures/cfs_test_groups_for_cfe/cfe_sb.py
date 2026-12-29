@@ -211,7 +211,7 @@ class cfs_test_group_cfe_sb(Group):
         wait_check(f"<%= target_name %> CFE_SB_STATS RECEIVED_COUNT >= {curr_sb_stats_pkt_count + 1}", 20)
 
         # Get the verify first SB Pipe ID registered
-        pipe_id = tlm(f"<%= target_name %> CFE_SB_STATS PIPE_DEPTH_STATS_1_PIPE_ID")
+        pipe_id = tlm(f"<%= target_name %> CFE_SB_STATS PIPE_DEPTH_STATS_1_PIPE_ID_BASE_TYPE")
 
         # Verify that we have a recent HK packet (by waiting for a new one to arrive)
         wait_check_packet(f"<%= target_name %>", f"CFE_SB_HK", 1, 20)
@@ -220,7 +220,7 @@ class cfs_test_group_cfe_sb(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_SB_HK COMMAND_COUNTER")
 
         # Check accepted VALID CFE_SB_CMD_DISABLE_ROUTE command
-        cmd(f"<%= target_name %> CFE_SB_CMD_DISABLE_ROUTE with PIPE {pipe_id}, MSG_ID_VALUE {input_cmd_msg_id}")
+        cmd(f"<%= target_name %> CFE_SB_CMD_DISABLE_ROUTE with PIPE_BASE_TYPE {pipe_id}, MSG_ID_VALUE {input_cmd_msg_id}")
         wait_check(f"<%= target_name %> CFE_SB_HK COMMAND_COUNTER == {cmd_count + 1}", 20)
 
         # Get the latest cmd/err counter values
@@ -228,7 +228,7 @@ class cfs_test_group_cfe_sb(Group):
         err_count = tlm(f"<%= target_name %> CFE_SB_HK COMMAND_ERROR_COUNTER")
 
         # Check rejected INVALID CFE_SB_CMD_DISABLE_ROUTE command
-        cmd(f"<%= target_name %> CFE_SB_CMD_DISABLE_ROUTE with PIPE {pipe_id + 1}, MSG_ID_VALUE {input_cmd_msg_id}")
+        cmd(f"<%= target_name %> CFE_SB_CMD_DISABLE_ROUTE with PIPE_BASE_TYPE {pipe_id + 1}, MSG_ID_VALUE {input_cmd_msg_id}")
         wait_check(f"<%= target_name %> CFE_SB_HK COMMAND_COUNTER == {cmd_count}", 20)
         wait_check(f"<%= target_name %> CFE_SB_HK COMMAND_ERROR_COUNTER == {err_count + 1}", 20)
 
@@ -251,7 +251,7 @@ class cfs_test_group_cfe_sb(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_SB_HK COMMAND_COUNTER")
 
         # Check accepted VALID CFE_SB_CMD_ENABLE_ROUTE command
-        cmd(f"<%= target_name %> CFE_SB_CMD_ENABLE_ROUTE with PIPE {pipe_id}, MSG_ID_VALUE {input_cmd_msg_id}")
+        cmd(f"<%= target_name %> CFE_SB_CMD_ENABLE_ROUTE with PIPE_BASE_TYPE {pipe_id}, MSG_ID_VALUE {input_cmd_msg_id}")
         wait_check(f"<%= target_name %> CFE_SB_HK COMMAND_COUNTER == {cmd_count + 1}", 20)
 
         # Get the latest cmd/err counter values
@@ -259,7 +259,7 @@ class cfs_test_group_cfe_sb(Group):
         err_count = tlm(f"<%= target_name %> CFE_SB_HK COMMAND_ERROR_COUNTER")
 
         # Check rejected INVALID CFE_SB_CMD_ENABLE_ROUTE command
-        cmd(f"<%= target_name %> CFE_SB_CMD_ENABLE_ROUTE with PIPE {pipe_id + 1}, MSG_ID_VALUE {input_cmd_msg_id}")
+        cmd(f"<%= target_name %> CFE_SB_CMD_ENABLE_ROUTE with PIPE_BASE_TYPE {pipe_id + 1}, MSG_ID_VALUE {input_cmd_msg_id}")
         wait_check(f"<%= target_name %> CFE_SB_HK COMMAND_COUNTER == {cmd_count}", 20)
         wait_check(f"<%= target_name %> CFE_SB_HK COMMAND_ERROR_COUNTER == {err_count + 1}", 20)
 

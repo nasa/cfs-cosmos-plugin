@@ -57,7 +57,7 @@ class cfs_test_group_cfe_es_checkout(Group):
         cmd(f"<%= target_name %> CFE_ES_CMD_RESET_PR_COUNT")
         cmd(f"<%= target_name %> CFE_ES_CMD_SET_MAX_PR_COUNT with MAX_PR_COUNT 1")
 
-        sb_mempool_handle = tlm("<%= target_name %> CFE_SB_HK MEM_POOL_HANDLE")
+        sb_mempool_handle = tlm("<%= target_name %> CFE_SB_HK MEM_POOL_HANDLE_BASE_TYPE")
         cmd(f"<%= target_name %> CFE_ES_CMD_SEND_MEM_POOL_STATS with APPLICATION 'TO', POOL_HANDLE {sb_mempool_handle}")
         cmd(f"<%= target_name %> CFE_ES_CMD_DUMP_CDS_REGISTRY with DUMP_FILENAME '/cf/dumpfile.txt'")
 

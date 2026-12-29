@@ -30,9 +30,9 @@ class cfs_test_group_cfe_sb_checkout(Group):
         wait(0.5) # Without these waits, some commands fail
         cmd(f"<%= target_name %> CFE_SB_CMD_WRITE_MAP_INFO with FILENAME '/cf/func_file_map.dat'")
         input_cmd_msg_id = <%= get_cfs_pkt_msg_id('CFE_EVS_CMD_NOOP', cfs_cpu_num_from_target_name(target_name)) %>
-        pipe_id = tlm(f"<%= target_name %> CFE_SB_STATS PIPE_DEPTH_STATS_1_PIPE_ID")
-        cmd(f"<%= target_name %> CFE_SB_CMD_DISABLE_ROUTE with PIPE {pipe_id}, MSG_ID_VALUE {input_cmd_msg_id}")
-        cmd(f"<%= target_name %> CFE_SB_CMD_ENABLE_ROUTE with PIPE {pipe_id}, MSG_ID_VALUE {input_cmd_msg_id}")
+        pipe_id = tlm(f"<%= target_name %> CFE_SB_STATS PIPE_DEPTH_STATS_1_PIPE_ID_BASE_TYPE")
+        cmd(f"<%= target_name %> CFE_SB_CMD_DISABLE_ROUTE with PIPE_BASE_TYPE {pipe_id}, MSG_ID_VALUE {input_cmd_msg_id}")
+        cmd(f"<%= target_name %> CFE_SB_CMD_ENABLE_ROUTE with PIPE_BASE_TYPE {pipe_id}, MSG_ID_VALUE {input_cmd_msg_id}")
 
         set_line_delay(0.0)
 
