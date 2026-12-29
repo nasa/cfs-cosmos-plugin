@@ -14,8 +14,10 @@ if curr_file_info_pkt_count is None:
     curr_file_info_pkt_count = 0
 exp_file_info_pkt_count = curr_file_info_pkt_count + 1
 
+CRC_16 = 2
+
 # Send FM get file information command
-cmd(f"<%= target_name %> FM_CMD_GET_FILE_INFO with PATH '{file_to_get}', CRC_METHOD 'CRC_16'")
+cmd(f"<%= target_name %> FM_CMD_GET_FILE_INFO with PATH '{file_to_get}', CRC_METHOD {CRC_16}")
 
 # Wait for a file info packet to be returned and validate its contents
 wait_check(f"<%= target_name %> FM_FILE_INFO RECEIVED_COUNT == {exp_file_info_pkt_count}", 10)

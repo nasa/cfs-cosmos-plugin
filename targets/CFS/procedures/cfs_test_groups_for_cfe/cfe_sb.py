@@ -68,6 +68,8 @@ class cfs_test_group_cfe_sb(Group):
         """
         Group.print(f"Testing CFE_SB's CFE_SB_CMD_WRITE_ROUTING_INFO command functionality on <%= target_name %>")
 
+        CRC_NONE = 0
+
         # Delete /cf/func_file_route.dat before attempting CFE_SB_CMD_WRITE_ROUTING_INFO command
         cmd(f"<%= target_name %> FM_CMD_DELETE_FILE with PATH '/cf/func_file_route.dat'")
 
@@ -89,7 +91,7 @@ class cfs_test_group_cfe_sb(Group):
           curr_fm_file_info_pkt_count = 0
 
         # Send FM cmd to see if file created
-        cmd(f"<%= target_name %> FM_CMD_GET_FILE_INFO with CRC_METHOD 'CRC_NONE', PATH '/cf/func_file_route.dat'")
+        cmd(f"<%= target_name %> FM_CMD_GET_FILE_INFO with CRC_METHOD {CRC_NONE}, PATH '/cf/func_file_route.dat'")
 
         # Verify that we have a recent FM_FILE_INFO packet (by waiting for a new one to arrive)
         wait_check(f"<%= target_name %> FM_FILE_INFO RECEIVED_COUNT >= {curr_fm_file_info_pkt_count + 1}", 20)
@@ -108,6 +110,8 @@ class cfs_test_group_cfe_sb(Group):
           then verify that we receive a FM_FILE_INFO pkt which has the correct file name and a status as closed
         """
         Group.print(f"Testing CFE_SB's CFE_SB_CMD_WRITE_PIPE_INFO command functionality on <%= target_name %>")
+
+        CRC_NONE = 0
 
         # Delete /cf/func_file_pipe.dat before attempting CFE_SB_CMD_WRITE_PIPE_INFO command
         cmd(f"<%= target_name %> FM_CMD_DELETE_FILE with PATH '/cf/func_file_pipe.dat'")
@@ -130,7 +134,7 @@ class cfs_test_group_cfe_sb(Group):
           curr_fm_file_info_pkt_count = 0
 
         # Send FM cmd to see if file created
-        cmd(f"<%= target_name %> FM_CMD_GET_FILE_INFO with CRC_METHOD 'CRC_NONE', PATH '/cf/func_file_pipe.dat'")
+        cmd(f"<%= target_name %> FM_CMD_GET_FILE_INFO with CRC_METHOD {CRC_NONE}, PATH '/cf/func_file_pipe.dat'")
 
         # Verify that we have a recent packet (by waiting for a new one to arrive)
         wait_check(f"<%= target_name %> FM_FILE_INFO RECEIVED_COUNT >= {curr_fm_file_info_pkt_count + 1}", 20)
@@ -149,6 +153,8 @@ class cfs_test_group_cfe_sb(Group):
           then verify that we receive a FM_FILE_INFO pkt which has the correct file name and a status as closed
         """
         Group.print(f"Testing CFE_SB's CFE_SB_CMD_WRITE_MAP_INFO command functionality on <%= target_name %>")
+
+        CRC_NONE = 0
 
         # Delete /cf/func_file_map.dat before attempting CFE_SB_CMD_WRITE_MAP_INFO command
         cmd(f"<%= target_name %> FM_CMD_DELETE_FILE with PATH '/cf/func_file_map.dat'")
@@ -171,7 +177,7 @@ class cfs_test_group_cfe_sb(Group):
           curr_fm_file_info_pkt_count = 0
 
         # Send FM cmd to see if file created
-        cmd(f"<%= target_name %> FM_CMD_GET_FILE_INFO with CRC_METHOD 'CRC_NONE', PATH '/cf/func_file_map.dat'")
+        cmd(f"<%= target_name %> FM_CMD_GET_FILE_INFO with CRC_METHOD {CRC_NONE}, PATH '/cf/func_file_map.dat'")
 
         # Verify that we have a recent packet (by waiting for a new one to arrive)
         wait_check(f"<%= target_name %> FM_FILE_INFO RECEIVED_COUNT >= {curr_fm_file_info_pkt_count + 1}", 20)
