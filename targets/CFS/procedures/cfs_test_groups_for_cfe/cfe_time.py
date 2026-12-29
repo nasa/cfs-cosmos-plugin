@@ -224,7 +224,7 @@ class cfs_test_group_cfe_time(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER")
 
         # Send command under test
-        cmd(f"<%= target_name %> CFE_TIME_CMD_ADD_DELAY with SECONDS 1, MICROSECONDS 2")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_ADD_DELAY with SECONDS 1, MICRO_SECONDS 2")
 
         # Verify command count incremented
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
@@ -246,7 +246,7 @@ class cfs_test_group_cfe_time(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER")
 
         # Send command under test
-        cmd(f"<%= target_name %> CFE_TIME_CMD_SUB_DELAY with SECONDS 1, MICROSECONDS 2")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_SUB_DELAY with SECONDS 1, MICRO_SECONDS 2")
 
         # Verify command count incremented
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
@@ -264,7 +264,7 @@ class cfs_test_group_cfe_time(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER")
 
         # Send command under test
-        cmd(f"<%= target_name %> CFE_TIME_CMD_SET_TIME with SECONDS 3, MICROSECONDS 4")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_SET_TIME with SECONDS 3, MICRO_SECONDS 4")
 
         # Verify command count incremented
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
@@ -278,7 +278,7 @@ class cfs_test_group_cfe_time(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER")
 
         # Send command under test
-        cmd(f"<%= target_name %> CFE_TIME_CMD_SET_MET with SECONDS 4, MICROSECONDS 5")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_SET_MET with SECONDS 4, MICRO_SECONDS 5")
 
         # Verify command count incremented
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
@@ -295,7 +295,7 @@ class cfs_test_group_cfe_time(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER")
 
         # Send command under test
-        cmd(f"<%= target_name %> CFE_TIME_CMD_SET_STCF with SECONDS 5, MICROSECONDS 6")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_SET_STCF with SECONDS 5, MICRO_SECONDS 6")
 
         # Verify command count incremented
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
@@ -331,7 +331,7 @@ class cfs_test_group_cfe_time(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER")
 
         # Send command under test
-        cmd(f"<%= target_name %> CFE_TIME_CMD_ADD_ADJUST with SECONDS 1, MICROSECONDS 2")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_ADD_ADJUST with SECONDS 1, MICRO_SECONDS 2")
 
         # Verify command count incremented
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
@@ -345,7 +345,7 @@ class cfs_test_group_cfe_time(Group):
         cmd_count = tlm(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER")
 
         # Send command under test
-        cmd(f"<%= target_name %> CFE_TIME_CMD_SUB_ADJUST with SECONDS 1, MICROSECONDS 2")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_SUB_ADJUST with SECONDS 1, MICRO_SECONDS 2")
 
         # Verify command count incremented
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER == {cmd_count + 1}", 100)
@@ -425,7 +425,7 @@ class cfs_test_group_cfe_time(Group):
         """
         # Send an ADD_DELAY command, which should cause an error because
         # the CFE_PLATFORM_TIME_CFG_CLIENT config is set FALSE (currently)
-        cmd(f"<%= target_name %> CFE_TIME_CMD_ADD_DELAY with SECONDS 1, MICROSECONDS 2")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_ADD_DELAY with SECONDS 1, MICRO_SECONDS 2")
 
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_ERROR_COUNTER > 0", 100)
 

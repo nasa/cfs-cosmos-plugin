@@ -139,7 +139,7 @@ class cfs_test_group_cfs_sc(Group):
 
         # Set SC time to 1000000 (because RTS1 starts shortly after that time).
         hk_cmd_count = tlm(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER")
-        cmd(f"<%= target_name %> CFE_TIME_CMD_SET_TIME with SECONDS 1000000, MICROSECONDS 0")
+        cmd(f"<%= target_name %> CFE_TIME_CMD_SET_TIME with SECONDS 1000000, MICRO_SECONDS 0")
         wait_check(f"<%= target_name %> CFE_TIME_HK COMMAND_COUNTER == {hk_cmd_count + 1}", 20)
 
         ########################
